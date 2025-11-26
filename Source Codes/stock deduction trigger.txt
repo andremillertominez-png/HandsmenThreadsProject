@@ -1,0 +1,15 @@
+med' && order.HandsMen_Product__c != null) {
+            for (Inventory__c inv : inventoryMap.values()) {
+                if (inv.HandsMen_Product__c == order.HandsMen_Product__c) {
+                    inv.Stock_Quantity__c -= order.Quantity__c;
+                    inventoriesToUpdate.add(inv);
+                    break;
+                }
+            }
+        }
+    }
+ 
+    if (!inventoriesToUpdate.isEmpty()) {
+        update inventoriesToUpdate;
+    }
+}
